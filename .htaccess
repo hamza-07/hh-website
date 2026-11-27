@@ -1,0 +1,2 @@
+# Apache / cPanel: show the site's own "page not found" for missing paths.
+ErrorDocument 404 /hh-enterprise/404.html

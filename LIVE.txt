@@ -1,0 +1,29 @@
+HH Enterprise website - live files
+==================================
+
+Ye poora folder upload karna hai. GitHub Pages par ya kisi static hosting ki root mein.
+Folder ke andar ki files hi root par honi chahiyen (index.html, 404.html, assets/, img/, about/ ... seedhe
+root par; "hh-enterprise-live" naam ka folder khud upload ke andar na jaye).
+
+Har page ka apna folder hai (about/index.html, contact/index.html, services/<naam>/index.html,
+guides/<naam>/index.html, tools/carton-builder/index.html ...). Is liye seedha link aur refresh har
+static hosting par chalte hain, aur har page ka apna title aur description hai.
+Chhupi files bhi upload karni hain:
+  .nojekyll  - GitHub Pages ke liye
+  .htaccess  - Apache / cPanel ke liye: ghalat address par 404.html dikhata hai
+
+Ye build kis ke liye bani hai:
+  Address:       https://anees2003.github.io/hh-enterprise/
+  VITE_BASE:     /hh-enterprise/
+  VITE_SITE_URL: https://anees2003.github.io/hh-enterprise
+  Quote form email key (VITE_WEB3FORMS_KEY): NOT set in this build.
+    The form still works: it opens WhatsApp, or the visitor's email app (mailto).
+
+Agar baad mein address ya domain badla (jaise cPanel par apna domain) to ye files dobara banani hongi:
+  project folder (hhepk-react) mein, VITE_BASE aur VITE_SITE_URL badal kar:
+    PowerShell:
+      $env:VITE_BASE="/"; $env:VITE_SITE_URL="https://yourdomain.com"; npm run build
+  phir dist\ ke andar ki saari files (chhupi files samet) upload karein.
+  (Apne domain par VITE_BASE "/" hota hai. GitHub Pages project site par "/<repo-name>/".)
+
+Is folder mein koi source code, node_modules, .env ya test file nahi hai.
